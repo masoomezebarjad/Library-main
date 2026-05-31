@@ -163,3 +163,4 @@ E:\c#-projects\Library\obj\Debug\net9.0\refint\Library.dll
 E:\c#-projects\Library\obj\Debug\net9.0\Library.pdb
 E:\c#-projects\Library\obj\Debug\net9.0\Library.genruntimeconfig.cache
 E:\c#-projects\Library\obj\Debug\net9.0\ref\Library.dll
+E:\c#-projects\Library\obj\Debug\net9.0\Library.sourcelink.json
