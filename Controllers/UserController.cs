@@ -20,7 +20,7 @@ public class UserController : ControllerBase
     [HttpPost("Registration")]
     public IActionResult UserRegistration([FromBody] UserRegistrationDto newUser)
     {
-        ///check the errors:
+        ///error handling: 
         bool checkEmail = _context.Users.Any(u => u.Email == newUser.Email);
         if (checkEmail)
         {
@@ -36,7 +36,7 @@ public class UserController : ControllerBase
             return BadRequest("Weak password, password must have at least 8 character!");
         }
 
-        ///body code:
+        ///body of the code:
         User NewRegistration = new ();
         NewRegistration.Name = newUser.Name;
         NewRegistration.LastName = newUser.LastName;
@@ -49,7 +49,7 @@ public class UserController : ControllerBase
         ///result:
         return Ok( new
         {
-            Message = $"{NewRegistration.Name} {NewRegistration.LastName} registered successfuly."
+            Message = $"User {NewRegistration.Name} {NewRegistration.LastName} registered successfuly."
         });
     }
 
@@ -61,18 +61,18 @@ public class UserController : ControllerBase
         {
             return NotFound("User not found");
         }
-        return Ok(new { singleUser});   /// if you have password hash in your table , don't return all of the object.
+        return Ok(singleUser);   /// if you have password hash in your table , don't return all of the object.
     }
 
     [HttpGet("all")]
     public IActionResult GetAllUsers()
     {
         var getAllUsers = _context.Users.ToList();
-        if (getAllUsers == null)
+        if (getAllUsers.Count == 0)
         {
-            return NotFound("No user was found!");
+            return NotFound("No user is found!");
         }
-        return Ok(new { getAllUsers});
+        return Ok(getAllUsers);
     }
 
     [HttpPut("{id}")]
@@ -84,12 +84,12 @@ public class UserController : ControllerBase
         {
             return NotFound("User not found");
         }
-        bool checkEmail = _context.Users.Any(u => u.Email == updateUser.Email);
+        bool checkEmail = _context.Users.Any(u => u.Email == updateUser.Email && u.Id != id);
         if (checkEmail)
         {
             return BadRequest("This email already exists");
         }
-        var checkUserName = _context.Users.Any(u => u.UserName == updateUser.UserName);
+        var checkUserName = _context.Users.Any(u => u.UserName == updateUser.UserName && u.Id!= id);
         if (checkUserName)
         {
             return BadRequest("This UserName already exist, pick another one ...");
@@ -108,11 +108,7 @@ public class UserController : ControllerBase
         _context.Users.Update(newUpdate);     
         _context.SaveChanges();
 
-        return Ok(new
-        {
-            Message = $"User {newUpdate.Name} {newUpdate.LastName} updated successfuly",
-            user = newUpdate
-        });    /// if you have password hash in your table , don't return all of the object.
+        return Ok($"User {newUpdate.Name} {newUpdate.LastName} updated successfuly");    /// if you have password hash in your table , don't return all of the object.
     }
 
     [HttpDelete("{id}")]
