@@ -17,8 +17,15 @@ namespace Library.Controllers
         [HttpPost("User-Registration")]
         public IActionResult UserRegistration([FromBody] UserRegistrationDto newUser)
         {
-            newUser = ;
-
+            User NewRegistration = new User();
+            NewRegistration.Name = newUser.Name;
+            NewRegistration.LastName = newUser.LastName;
+            NewRegistration.Password = newUser.Password;
+            NewRegistration.Email = newUser.Email;
+            NewRegistration.UserName = newUser.UserName;
+            _context.Users.Add( NewRegistration );
+            _context.SaveChanges();
+            return Ok("Registration succeed");
         }
         [HttpGet("{id}")]
         public IActionResult GetUserById([FromRoute] int id)
