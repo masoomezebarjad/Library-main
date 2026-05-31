@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Library.Models;
+
+public partial class Book
+{
+    public int Id { get; set; }
+
+    public string BookName { get; set; } = null!;
+
+    public string AuthorName { get; set; } = null!;
+
+    public DateTime? PublishedDate { get; set; }
+
+    public bool Activation { get; set; }
+
+    public bool IsExist { get; set; }
+
+    public virtual ICollection<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
+}
