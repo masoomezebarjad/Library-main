@@ -1,5 +1,7 @@
 ﻿using Library.Common;
+using Library.Data;
 using Library.Models;
+using Library.Repository;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,120 +13,110 @@ namespace Library.Controllers;
 [ApiController]
 public class UserController : ControllerBase
 {
-    private readonly LibraryDbContext _context;
-    public UserController(LibraryDbContext context)
+    private readonly IUserRepository _userRepository;
+    public UserController( IUserRepository userRepository)
     {
-        _context = context;
+        _userRepository = userRepository;
     }
 
     [HttpPost("Registration")]
     public IActionResult UserRegistration([FromBody] UserRegistrationDto newUser)
     {
-        ///error handling: 
-        bool checkEmail = _context.Users.Any(u => u.Email == newUser.Email);
-        if (checkEmail)
+        var emailExists = _userRepository.EmailExists(newUser.Email);
+        if (emailExists)
         {
-            return BadRequest("This email already exists");
-        }
-        var checkUserName = _context.Users.Any(u => u.UserName == newUser.UserName);
-        if (checkUserName)
-        {
-            return BadRequest("This UserName already exist, pick another one ...");
-        }
-        if (newUser.Password.Length < 8)
-        {
-            return BadRequest("Weak password, password must have at least 8 character!");
+            return BadRequest("This email already exists, enter another one...");
         }
 
-        ///body of the code:
-        User NewRegistration = new ();
+        var userNameExists = _userRepository.UserNameExists(newUser.UserName);
+        if (userNameExists)
+        {
+            return BadRequest("This username already exists, enter another one...");
+        }
+
+        User NewRegistration = new();
         NewRegistration.Name = newUser.Name;
         NewRegistration.LastName = newUser.LastName;
         NewRegistration.Password = newUser.Password;
         NewRegistration.Email = newUser.Email;
         NewRegistration.UserName = newUser.UserName;
-        _context.Users.Add(NewRegistration);
-        _context.SaveChanges();
+        _userRepository.Add(NewRegistration);
+        _userRepository.SaveChanges();
 
         ///result:
-        return Ok( new
-        {
-            Message = $"User {NewRegistration.Name} {NewRegistration.LastName} registered successfuly."
-        });
+        return Ok( $"User {NewRegistration.Name} {NewRegistration.LastName} registered successfuly.");
     }
 
     [HttpGet("{id}")]
     public IActionResult GetUserById([FromRoute] int id)
     {
-        var singleUser = _context.Users.Find(id);
-        if (singleUser == null)
+        var user = _userRepository.GetById(id);
+        if (user == null)
         {
             return NotFound("User not found");
         }
-        return Ok(singleUser);   /// if you have password hash in your table , don't return all of the object.
+        return Ok(user);  /// if you have password hash in your table , don't return all of the object.
     }
 
     [HttpGet("all")]
     public IActionResult GetAllUsers()
     {
-        var getAllUsers = _context.Users.ToList();
-        if (getAllUsers.Count == 0)
+        var allUsers =_userRepository.GetAll();
+        if (allUsers.Count == 0)
         {
             return NotFound("No user is found!");
         }
-        return Ok(getAllUsers);
+        return Ok(allUsers);
     }
 
     [HttpPut("{id}")]
     public IActionResult UpdateUser([FromRoute] int id, [FromBody] UserRegistrationDto updateUser)
     {
-        ///error handling: 
-        var newUpdate = _context.Users.Find(id);
-        if (newUpdate == null)
+
+        var  user = _userRepository.GetById(id);
+        if (user == null)
         {
             return NotFound("User not found");
         }
-        bool checkEmail = _context.Users.Any(u => u.Email == updateUser.Email && u.Id != id);
-        if (checkEmail)
-        {
-            return BadRequest("This email already exists");
-        }
-        var checkUserName = _context.Users.Any(u => u.UserName == updateUser.UserName && u.Id!= id);
-        if (checkUserName)
+
+        var userNameExists = _userRepository.UserNameExists(updateUser.UserName, id);
+        if (userNameExists)
         {
             return BadRequest("This UserName already exist, pick another one ...");
         }
+
+        var emailExists = _userRepository.EmailExists(updateUser.Email , id);
+        if (emailExists)
+        {
+            return BadRequest("This email already exists, enter another one...");
+        }
+
         if (updateUser.Password.Length < 8)
         {
             return BadRequest("Weak password, password must have at least 8 character!");
         }
 
         ///body of code:
-        newUpdate.Name = updateUser.Name;
-        newUpdate.LastName = updateUser.LastName;
-        newUpdate.Password = updateUser.Password;
-        newUpdate.Email = updateUser.Email;
-        newUpdate.UserName = updateUser.UserName;
-        _context.Users.Update(newUpdate);     
-        _context.SaveChanges();
+        user.Name = updateUser.Name;
+        user.LastName = updateUser.LastName;
+        user.Password = updateUser.Password;
+        user.Email = updateUser.Email;
+        user.UserName = updateUser.UserName;
+        _userRepository.Update(user);
+        _userRepository.SaveChanges();
 
-        return Ok($"User {newUpdate.Name} {newUpdate.LastName} updated successfuly");    /// if you have password hash in your table , don't return all of the object.
+        return Ok($"User {user.Name} {user.LastName} updated successfuly");    /// if you have password hash in your table , don't return all of the object.
     }
 
     [HttpDelete("{id}")]
     public IActionResult DeleteUser([FromRoute] int id)
     {
-        var newDelete = _context.Users.Find(id);
-        if (newDelete == null)
+        bool Delete = _userRepository.Delete(id);
+        if (Delete == false)
         {
             return NotFound("user not found!");
         }
-        _context.Users.Remove(newDelete);
-        _context.SaveChanges();
-
-        return Ok(new
-        {
-            Message = $"User {newDelete.Name} {newDelete.LastName} deleted successfuly."
-        });
+        _userRepository.SaveChanges();
+        return Ok($"User deleted successfuly." );
     }
 }

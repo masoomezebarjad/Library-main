@@ -139,8 +139,18 @@
   },
   {
     "ContainingType": "Library.Controllers.UserController",
+    "Method": "GetAllUsers",
+    "RelativePath": "api/User/all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Library.Controllers.UserController",
     "Method": "UserRegistration",
-    "RelativePath": "api/User/User-Registration",
+    "RelativePath": "api/User/Registration",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,

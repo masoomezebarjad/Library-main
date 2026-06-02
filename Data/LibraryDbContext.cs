@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using Library.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace Library.Models;
+namespace Library.Data;
 
 public partial class LibraryDbContext : DbContext
 {

@@ -141,7 +141,7 @@
         }
       }
     },
-    "/api/User/User-Registration": {
+    "/api/User/Registration": {
       "post": {
         "tags": [
           "User"
@@ -256,6 +256,18 @@
         }
       }
     },
+    "/api/User/all": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/WeatherForecast": {
       "get": {
         "tags": [
@@ -326,10 +338,6 @@
       "UserRegistrationDto": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int32"
-          },
           "name": {
             "type": "string",
             "nullable": true
