@@ -47,7 +47,8 @@ public class UserRepository : IUserRepository
 
     public List<User> GetAll()
     {
-        return _context.Users.ToList();
+        var all = _context.Users.ToList();
+        return all;
     }
 
     public User? GetById(int id)

@@ -5,7 +5,7 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/Book/addBook": {
+    "/api/Book/add": {
       "post": {
         "tags": [
           "Book"

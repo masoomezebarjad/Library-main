@@ -1,6 +1,6 @@
 ﻿using System.Security.Principal;
 
-namespace Library.Common
+namespace Library.Common.User
 {
     public class UserRegistrationDto
     {

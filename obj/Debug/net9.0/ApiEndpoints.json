@@ -55,7 +55,7 @@
   {
     "ContainingType": "Library.Controllers.BookController",
     "Method": "AddBook",
-    "RelativePath": "api/Book/addBook",
+    "RelativePath": "api/Book/add",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
