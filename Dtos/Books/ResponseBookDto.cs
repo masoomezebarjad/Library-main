@@ -1,12 +1,11 @@
 ﻿using System.ComponentModel.DataAnnotations;
-namespace Library.Common.Book;
+namespace Library.Dtos;
 
 public class ResponseBookDto
 {
     [Required]
     public string BookName { get; set; } = null!;
-    public string? AuthorName { get; set; }
-    public DateOnly? PublishedDate { get; set; }
     [Required]
-    public bool IsExist { get; set; }
+    public string AuthorName { get; set; } = null!;
+    public DateOnly? PublishedDate { get; set; }
 }

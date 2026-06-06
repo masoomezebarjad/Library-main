@@ -1,10 +1,11 @@
 ﻿using System.ComponentModel.DataAnnotations;
-namespace Library.Common.Book;
+namespace Library.Dtos;
 
 public class AddBookDto
 {
     [Required]
     public string BookName { get; set; } = null!;
-    public string? AuthorName { get; set; }
+    [Required]
+    public string AuthorName { get; set; } = null!;
     public DateOnly? PublishedDate { get; set; }
 }

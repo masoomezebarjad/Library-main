@@ -3,20 +3,28 @@
   "WorkspaceRootPath": "E:\\c#-projects\\Library\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|e:\\c#-projects\\library\\controllers\\bookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|solutionrelative:controllers\\bookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|e:\\c#-projects\\library\\data\\librarydbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|solutionrelative:data\\librarydbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|e:\\c#-projects\\library\\common\\book\\addbookdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|solutionrelative:common\\book\\addbookdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|e:\\c#-projects\\library\\common\\book\\responsebookdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|solutionrelative:common\\book\\responsebookdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|e:\\c#-projects\\library\\repository\\implementations\\bookrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|solutionrelative:repository\\implementations\\bookrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|e:\\c#-projects\\library\\models\\book.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|solutionrelative:models\\book.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|e:\\c#-projects\\library\\dtos\\books\\addbookdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|solutionrelative:dtos\\books\\addbookdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|e:\\c#-projects\\library\\controllers\\bookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|solutionrelative:controllers\\bookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|e:\\c#-projects\\library\\repository\\interfaces\\ibookrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0778C70-0948-4700-9ED7-269378F3CDA5}|Library.csproj|solutionrelative:repository\\interfaces\\ibookrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,63 +34,84 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 1,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AddBookDto.cs",
-              "DocumentMoniker": "E:\\c#-projects\\Library\\Common\\Book\\AddBookDto.cs",
-              "RelativeDocumentMoniker": "Common\\Book\\AddBookDto.cs",
-              "ToolTip": "E:\\c#-projects\\Library\\Common\\Book\\AddBookDto.cs",
-              "RelativeToolTip": "Common\\Book\\AddBookDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-05T16:11:51.066Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ResponseBookDto.cs",
-              "DocumentMoniker": "E:\\c#-projects\\Library\\Common\\Book\\ResponseBookDto.cs",
-              "RelativeDocumentMoniker": "Common\\Book\\ResponseBookDto.cs",
-              "ToolTip": "E:\\c#-projects\\Library\\Common\\Book\\ResponseBookDto.cs",
-              "RelativeToolTip": "Common\\Book\\ResponseBookDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-05T08:19:47.524Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
+              "Title": "LibraryDbContext.cs",
+              "DocumentMoniker": "E:\\c#-projects\\Library\\Data\\LibraryDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\LibraryDbContext.cs",
+              "ToolTip": "E:\\c#-projects\\Library\\Data\\LibraryDbContext.cs",
+              "RelativeToolTip": "Data\\LibraryDbContext.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAABsAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-06T20:38:34.364Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BookRepository.cs",
+              "DocumentMoniker": "E:\\c#-projects\\Library\\Repository\\Implementations\\BookRepository.cs",
+              "RelativeDocumentMoniker": "Repository\\Implementations\\BookRepository.cs",
+              "ToolTip": "E:\\c#-projects\\Library\\Repository\\Implementations\\BookRepository.cs",
+              "RelativeToolTip": "Repository\\Implementations\\BookRepository.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAcwB4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-06T14:06:40.691Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Book.cs",
               "DocumentMoniker": "E:\\c#-projects\\Library\\Models\\Book.cs",
               "RelativeDocumentMoniker": "Models\\Book.cs",
               "ToolTip": "E:\\c#-projects\\Library\\Models\\Book.cs",
               "RelativeToolTip": "Models\\Book.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-03T12:17:53.362Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-06T20:27:26.675Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
+              "Title": "AddBookDto.cs",
+              "DocumentMoniker": "E:\\c#-projects\\Library\\Dtos\\Books\\AddBookDto.cs",
+              "RelativeDocumentMoniker": "Dtos\\Books\\AddBookDto.cs",
+              "ToolTip": "E:\\c#-projects\\Library\\Dtos\\Books\\AddBookDto.cs",
+              "RelativeToolTip": "Dtos\\Books\\AddBookDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-06T20:06:42.505Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "BookController.cs",
               "DocumentMoniker": "E:\\c#-projects\\Library\\Controllers\\BookController.cs",
               "RelativeDocumentMoniker": "Controllers\\BookController.cs",
               "ToolTip": "E:\\c#-projects\\Library\\Controllers\\BookController.cs",
               "RelativeToolTip": "Controllers\\BookController.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAswBMAAAAVAAAAAAAAAA==",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAkwIQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-03T11:04:58.215Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-03T11:04:58.215Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IBookRepository.cs",
+              "DocumentMoniker": "E:\\c#-projects\\Library\\Repository\\Interfaces\\IBookRepository.cs",
+              "RelativeDocumentMoniker": "Repository\\Interfaces\\IBookRepository.cs",
+              "ToolTip": "E:\\c#-projects\\Library\\Repository\\Interfaces\\IBookRepository.cs",
+              "RelativeToolTip": "Repository\\Interfaces\\IBookRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-06T13:35:17.002Z"
             }
           ]
         }

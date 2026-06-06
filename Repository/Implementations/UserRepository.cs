@@ -1,7 +1,8 @@
 ﻿using Library.Data;
+using Library.Repository.Interfaces;
 using Library.Models;
 
-namespace Library.Repository;
+namespace Library.Repository.Implementations;
 
 public class UserRepository : IUserRepository
 {
@@ -54,10 +55,6 @@ public class UserRepository : IUserRepository
     public User? GetById(int id)
     {
         var user = _context.Users.Find(id);
-        if (user == null)
-        {
-            return null;
-        }
         return user;
     }
 

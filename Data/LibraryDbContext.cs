@@ -31,7 +31,7 @@ public partial class LibraryDbContext : DbContext
         {
             entity.HasKey(e => e.Id).HasName("PK_UserTable");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Id).ValueGeneratedOnAdd();
             entity.Property(e => e.AuthorName).HasMaxLength(50);
             entity.Property(e => e.BookName).HasMaxLength(50);
         });

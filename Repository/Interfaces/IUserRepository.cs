@@ -1,7 +1,6 @@
-﻿using Library.Common;
-using Library.Models;
+﻿using Library.Models;
 
-namespace Library.Repository;
+namespace Library.Repository.Interfaces;
 public interface IUserRepository
 {
     void Add(User user);

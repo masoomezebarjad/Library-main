@@ -1,7 +1,7 @@
 [
   {
     "ContainingType": "Library.Controllers.BookController",
-    "Method": "GetBookById",
+    "Method": "GetById",
     "RelativePath": "api/Book/{id}",
     "HttpMethod": "GET",
     "IsController": true,
@@ -17,7 +17,7 @@
   },
   {
     "ContainingType": "Library.Controllers.BookController",
-    "Method": "UpdateBook",
+    "Method": "Update",
     "RelativePath": "api/Book/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -30,7 +30,7 @@
       },
       {
         "Name": "updateBook",
-        "Type": "Library.Common.BookDto",
+        "Type": "Library.Dtos.ResponseBookDto",
         "IsRequired": true
       }
     ],
@@ -38,7 +38,7 @@
   },
   {
     "ContainingType": "Library.Controllers.BookController",
-    "Method": "DeleteBook",
+    "Method": "Delete",
     "RelativePath": "api/Book/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
@@ -54,7 +54,7 @@
   },
   {
     "ContainingType": "Library.Controllers.BookController",
-    "Method": "AddBook",
+    "Method": "Add",
     "RelativePath": "api/Book/add",
     "HttpMethod": "POST",
     "IsController": true,
@@ -62,7 +62,7 @@
     "Parameters": [
       {
         "Name": "newBook",
-        "Type": "Library.Common.BookDto",
+        "Type": "Library.Dtos.AddBookDto",
         "IsRequired": true
       }
     ],
@@ -70,7 +70,27 @@
   },
   {
     "ContainingType": "Library.Controllers.BookController",
-    "Method": "SearchBook",
+    "Method": "DeleteAll",
+    "RelativePath": "api/Book/deleteAll",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Library.Controllers.BookController",
+    "Method": "GetAll",
+    "RelativePath": "api/Book/getAll",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Library.Controllers.BookController",
+    "Method": "Search",
     "RelativePath": "api/Book/Search",
     "HttpMethod": "GET",
     "IsController": true,
@@ -115,7 +135,7 @@
       },
       {
         "Name": "updateUser",
-        "Type": "Library.Common.UserRegistrationDto",
+        "Type": "Library.Dtos.UserRegistrationDto",
         "IsRequired": true
       }
     ],
@@ -157,7 +177,7 @@
     "Parameters": [
       {
         "Name": "newUser",
-        "Type": "Library.Common.UserRegistrationDto",
+        "Type": "Library.Dtos.UserRegistrationDto",
         "IsRequired": true
       }
     ],

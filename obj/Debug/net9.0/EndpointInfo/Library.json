@@ -14,17 +14,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BookDto"
+                "$ref": "#/components/schemas/AddBookDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/BookDto"
+                "$ref": "#/components/schemas/AddBookDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/BookDto"
+                "$ref": "#/components/schemas/AddBookDto"
               }
             }
           }
@@ -98,17 +98,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BookDto"
+                "$ref": "#/components/schemas/ResponseBookDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/BookDto"
+                "$ref": "#/components/schemas/ResponseBookDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/BookDto"
+                "$ref": "#/components/schemas/ResponseBookDto"
               }
             }
           }
@@ -133,6 +133,30 @@
               "format": "int32"
             }
           }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Book/deleteAll": {
+      "delete": {
+        "tags": [
+          "Book"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Book/getAll": {
+      "get": {
+        "tags": [
+          "Book"
         ],
         "responses": {
           "200": {
@@ -310,37 +334,64 @@
   },
   "components": {
     "schemas": {
-      "BookDto": {
+      "AddBookDto": {
+        "required": [
+          "authorName",
+          "bookName"
+        ],
         "type": "object",
         "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int32"
-          },
           "bookName": {
-            "type": "string",
-            "nullable": true
+            "minLength": 1,
+            "type": "string"
           },
           "authorName": {
-            "type": "string",
-            "nullable": true
+            "minLength": 1,
+            "type": "string"
           },
           "publishedDate": {
             "type": "string",
-            "format": "date-time"
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResponseBookDto": {
+        "required": [
+          "authorName",
+          "bookName"
+        ],
+        "type": "object",
+        "properties": {
+          "bookName": {
+            "minLength": 1,
+            "type": "string"
           },
-          "isExist": {
-            "type": "boolean"
+          "authorName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "publishedDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
           }
         },
         "additionalProperties": false
       },
       "UserRegistrationDto": {
+        "required": [
+          "email",
+          "name",
+          "password",
+          "userName"
+        ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string",
-            "nullable": true
+            "minLength": 1,
+            "type": "string"
           },
           "lastName": {
             "type": "string",
@@ -351,16 +402,16 @@
             "nullable": true
           },
           "userName": {
-            "type": "string",
-            "nullable": true
+            "minLength": 1,
+            "type": "string"
           },
           "email": {
-            "type": "string",
-            "nullable": true
+            "minLength": 1,
+            "type": "string"
           },
           "password": {
-            "type": "string",
-            "nullable": true
+            "minLength": 1,
+            "type": "string"
           }
         },
         "additionalProperties": false

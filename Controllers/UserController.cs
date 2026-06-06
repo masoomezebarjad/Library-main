@@ -1,7 +1,8 @@
-﻿using Library.Common.User;
+﻿using Library.Dtos;
 using Library.Data;
 using Library.Models;
-using Library.Repository;
+using Library.Repository.Implementations;
+using Library.Repository.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

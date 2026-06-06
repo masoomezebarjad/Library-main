@@ -8,7 +8,7 @@ public partial class Book
 
     public string BookName { get; set; } = null!;
 
-    public string? AuthorName { get; set; } = null!;
+    public string AuthorName { get; set; } = null!;
 
     public DateOnly? PublishedDate { get; set; }
 

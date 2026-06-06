@@ -4,7 +4,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Microsoft.EntityFrameworkCore;
-using Library.Common.Book;
+using Library.Dtos;
+using Library.Repository.Interfaces;
 
 namespace Library.Controllers;
 
@@ -12,27 +13,30 @@ namespace Library.Controllers;
 [ApiController]
 public class BookController : ControllerBase
 {
-    private LibraryDbContext _context;
-    public BookController(LibraryDbContext context)
+    private readonly IBookRepository _bookRepository;
+    public BookController(IBookRepository bookRepository)
     {
-        _context = context;
+        _bookRepository = bookRepository;
     }
+
     [HttpPost("add")]
     public IActionResult Add([FromBody] AddBookDto newBook)
     {
-        var isExist = _context.Books
-            .Any(u => u.BookName == newBook.BookName && u.AuthorName == newBook.AuthorName);
-        if (isExist)
+        var bookExists = _bookRepository.BookExists(newBook.BookName, newBook.AuthorName);
+        if (bookExists)
         {
             return BadRequest("This book already exists");
         }
 
-        var book = new Book();
-        book.BookName = newBook.BookName;
-        book.AuthorName = newBook.AuthorName;
-        book.PublishedDate = newBook.PublishedDate;
-        _context.Books.Add(book);
-        _context.SaveChanges();
+        var book = new Book
+        {
+            BookName = newBook.BookName,
+            AuthorName = newBook.AuthorName,
+            PublishedDate = newBook.PublishedDate,
+            IsExist = true
+        };
+        _bookRepository.Add(book);
+        _bookRepository.SaveChanges();
         return Ok($"{book.BookName} saved successfuly. ");
     }
 
@@ -43,52 +47,45 @@ public class BookController : ControllerBase
         {
             return BadRequest("Please enter something to search... ");
         }
-        //// you can choose the columns you want for returning and put them into a new dto.
-        var searchResult = _context.Books
-            .Where(u => (u.AuthorName != null && u.AuthorName.Contains(q)) || u.BookName.Contains(q))
-            .Select(book => new ResponseBookDto
-            {
-                BookName = book.BookName,
-                AuthorName = book.AuthorName,
-                PublishedDate = book.PublishedDate,
-                IsExist = book.IsExist
-            }).ToList();
-        if(searchResult.Count == 0)
+        var searchResult = _bookRepository.SearchByQuery(q);
+        if (searchResult.Count == 0)
         {
             return NotFound($"{q} not found");
         }
-
-        return Ok(searchResult);
+        var books = searchResult.Select(b => new ResponseBookDto
+        {
+            BookName = b.BookName,
+            AuthorName = b.AuthorName,
+            PublishedDate = b.PublishedDate,
+        }).ToList();
+        return Ok(books);
     }
 
     [HttpGet("{id}")]
-    public IActionResult GetBookById([FromRoute] int id)
+    public IActionResult GetById([FromRoute] int id)
     {
-        var bookDto = _context.Books.Where(b => b.Id == id)
-            .Select(r => new ResponseBookDto
-            {
-                BookName = r.BookName,
-                AuthorName = r.AuthorName,
-                PublishedDate = r.PublishedDate,
-                IsExist = r.IsExist
-            }).FirstOrDefault();
-        if (bookDto == null)
+        var book = _bookRepository.GetById(id);
+        if (book == null)
         {
             return NotFound("No book was found! ");
         }
-        return Ok(bookDto);
+        return Ok(new ResponseBookDto
+        {
+            BookName = book.BookName,
+            AuthorName = book.AuthorName,
+            PublishedDate = book.PublishedDate,
+        });
     }
 
     [HttpPut("{id}")]
     public IActionResult Update([FromRoute] int id, [FromBody] ResponseBookDto updateBook)
     {
-
-        var book = _context.Books.Find(id);
+        var book = _bookRepository.GetById(id);
         if (book == null)
         {
-            return NotFound("Book not found! ");
+            return NotFound("this book does not exist");
         }
-        var isExist = _context.Books.Any(u => u.BookName == updateBook.BookName && u.AuthorName == updateBook.AuthorName && u.Id != id);
+        var isExist = _bookRepository.BookExists(updateBook.BookName, updateBook.AuthorName , id);
         if (isExist)
         {
             return BadRequest($" {updateBook.BookName} already exists");
@@ -96,23 +93,40 @@ public class BookController : ControllerBase
         book.BookName = updateBook.BookName;
         book.AuthorName = updateBook.AuthorName;
         book.PublishedDate = updateBook.PublishedDate;
-        _context.Books.Update(book);
-        _context.SaveChanges();
-        return Ok("User updated successfuly. ");
+        _bookRepository.Update(book);
+        _bookRepository.SaveChanges();
+        return Ok("book updated successfuly. ");
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete([FromRoute] int id)
     {
-        var book = _context.Books.Find(id);
-        if (book == null)
+        var result = _bookRepository.Delete(id);
+        if(result == false)
         {
-            return NotFound("book doesn't exist! ");
+            return NotFound("Book does not exist. ");
         }
-        _context.Books.Remove(book);
-        _context.SaveChanges();
-        return Ok("book deleted successfuly. ");
+        _bookRepository.SaveChanges();
+        return Ok("Book deleted successfuly");
     }
-    /// responds, nullables, not returning model, check necessary items to exist
 
+    [HttpDelete("deleteAll")]
+    public IActionResult DeleteAll()
+    {
+        var DeletedNums = _bookRepository.DeleteAll();
+        return Ok($"{DeletedNums} items deleted successfult! ");
+    }
+
+    [HttpGet("getAll")]
+    public IActionResult GetAll()
+    {
+        var allBooks = _bookRepository.GetAll();
+        return Ok(allBooks.Select(b => new ResponseBookDto
+        {
+            BookName = b.BookName,
+            AuthorName = b.AuthorName,
+            PublishedDate = b.PublishedDate
+        }));
+
+    }
 }
