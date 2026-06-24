@@ -12,8 +12,10 @@ builder.Services.AddSwaggerGen();
 //builder.Services.AddOpenApi();
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("LibraryConnection")));
+
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
+builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
 
 var app = builder.Build();
 

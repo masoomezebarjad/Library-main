@@ -12,4 +12,6 @@ public interface IUserRepository
     bool EmailExists (string email , int? ignoreduserId = null);
     bool UserNameExists (string userName , int? ignoreduserId = null);
     void SaveChanges();
+    bool NationalCodeExists(string nationalCode , int? ignoredUserId = null);
+    User? GetByNationalCode(string nationalCode);
 }

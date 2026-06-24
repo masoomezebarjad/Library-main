@@ -1,12 +1,7 @@
 ﻿using Library.Dtos;
-using Library.Data;
 using Library.Models;
-using Library.Repository.Implementations;
 using Library.Repository.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi;
 
 namespace Library.Controllers;
 
@@ -34,21 +29,26 @@ public class UserController : ControllerBase
         {
             return BadRequest("This username already exists, enter another one...");
         }
+        var nationalCodeExists = _userRepository.NationalCodeExists(newUser.NationalCode);
+        if(nationalCodeExists)
+        {
+            return BadRequest("this nationalCode already exists! ");
+        }
 
         User NewRegistration = new();
         NewRegistration.Name = newUser.Name;
-        NewRegistration.LastName = newUser.LastName;
         NewRegistration.Password = newUser.Password;
         NewRegistration.Email = newUser.Email;
         NewRegistration.UserName = newUser.UserName;
+        NewRegistration.NationalCode = newUser.NationalCode;
         _userRepository.Add(NewRegistration);
         _userRepository.SaveChanges();
 
         ///result:
-        return Ok( $"User {NewRegistration.Name} {NewRegistration.LastName} registered successfuly.");
+        return Ok( $"User {NewRegistration.Name} registered successfuly.");
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("GetById/{id}")]
     public IActionResult GetUserById([FromRoute] int id)
     {
         var user = _userRepository.GetById(id);
@@ -59,14 +59,21 @@ public class UserController : ControllerBase
         return Ok(user);  /// if you have password hash in your table , don't return all of the object.
     }
 
+    [HttpGet("Get/{nationalCode}")]
+    public IActionResult GetByNationalCode(string nationalCode)
+    {
+        var user = _userRepository.GetByNationalCode(nationalCode);
+        if(user == null)
+        {
+            return NotFound("such user doen not exist! register first. ");
+        }
+        return Ok(user);
+    }
+
     [HttpGet("all")]
     public IActionResult GetAllUsers()
     {
         var allUsers =_userRepository.GetAll();
-        if (allUsers.Count == 0)
-        {
-            return NotFound("No user is found!");
-        }
         return Ok(allUsers);
     }
 
@@ -91,6 +98,12 @@ public class UserController : ControllerBase
         {
             return BadRequest("This email already exists, enter another one...");
         }
+        
+        var nationalCodeExists = _userRepository.NationalCodeExists(updateUser.NationalCode , id);
+        if (nationalCodeExists)
+        {
+            return BadRequest("this nationalcode already Exists , please enter another one! ");
+        }
 
         if (updateUser.Password.Length < 8)
         {
@@ -99,14 +112,14 @@ public class UserController : ControllerBase
 
         ///body of code:
         user.Name = updateUser.Name;
-        user.LastName = updateUser.LastName;
         user.Password = updateUser.Password;
         user.Email = updateUser.Email;
         user.UserName = updateUser.UserName;
+        user.NationalCode = updateUser.NationalCode;
         _userRepository.Update(user);
         _userRepository.SaveChanges();
 
-        return Ok($"User {user.Name} {user.LastName} updated successfuly");    /// if you have password hash in your table , don't return all of the object.
+        return Ok($"User {user.Name} updated successfuly");    /// if you have password hash in your table , don't return all of the object.
     }
 
     [HttpDelete("{id}")]

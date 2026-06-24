@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 
 namespace Library.Models;
+
 public partial class Book
 {
     public int Id { get; set; }

@@ -48,10 +48,6 @@ public class BookController : ControllerBase
             return BadRequest("Please enter something to search... ");
         }
         var searchResult = _bookRepository.SearchByQuery(q);
-        if (searchResult.Count == 0)
-        {
-            return NotFound($"{q} not found");
-        }
         var books = searchResult.Select(b => new ResponseBookDto
         {
             BookName = b.BookName,

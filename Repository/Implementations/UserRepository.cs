@@ -67,4 +67,15 @@ public class UserRepository : IUserRepository
         _context.SaveChanges();
     }
 
+    public bool NationalCodeExists(string nationalCode, int? ignoredUserId = null)
+    {
+        var nationalCodeExists = _context.Users.Any(u => u.NationalCode == nationalCode && u.Id != ignoredUserId);
+        return nationalCodeExists;
+    }
+
+    public User? GetByNationalCode(string nationalCode)
+    {
+        var user = _context.Users.SingleOrDefault(u => u.NationalCode == nationalCode);
+        return user ;
+    }
 }

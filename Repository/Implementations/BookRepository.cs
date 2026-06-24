@@ -32,7 +32,7 @@ namespace Library.Repository.Implementations
 
         public bool Delete(int id)
         {
-            var book = _context.Books.FirstOrDefault(b => b.Id == id);
+            var book = _context.Books.Find(id);
             if (book == null)
             {
                 return false;

@@ -13,6 +13,8 @@ public partial class Borrowing
 
     public DateTime BorrowingDate { get; set; }
 
+    public DateTime? ReturningDate { get; set; }
+
     public virtual Book Book { get; set; } = null!;
 
     public virtual User User { get; set; } = null!;

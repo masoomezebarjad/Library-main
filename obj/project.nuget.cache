@@ -90,5 +90,15 @@
     "C:\\Users\\Masi\\.nuget\\packages\\system.threading.tasks.extensions\\4.5.4\\system.threading.tasks.extensions.4.5.4.nupkg.sha512",
     "C:\\Users\\Masi\\.nuget\\packages\\system.windows.extensions\\6.0.0\\system.windows.extensions.6.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Error occurred while getting package vulnerability data: The HTTP request to 'GET https://api.nuget.org/v3/vulnerabilities/index.json' has timed out after 100000ms.",
+      "projectPath": "E:\\c#-projects\\Library\\Library.csproj",
+      "warningLevel": 1,
+      "filePath": "E:\\c#-projects\\Library\\Library.csproj",
+      "targetGraphs": []
+    }
+  ]
 }
