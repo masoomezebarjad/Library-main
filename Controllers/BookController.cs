@@ -1,11 +1,15 @@
-﻿using Library.Models;
-using Library.Data;
+﻿using Library.Data;
+using Library.Dtos;
+using Library.Models;
+using Library.Repository.Interfaces;
+using Library.Service.Interfaces;
+using Library.Service.Results;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Microsoft.EntityFrameworkCore;
-using Library.Dtos;
-using Library.Repository.Interfaces;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using static System.Reflection.Metadata.BlobBuilder;
+
 
 namespace Library.Controllers;
 
@@ -13,116 +17,87 @@ namespace Library.Controllers;
 [ApiController]
 public class BookController : ControllerBase
 {
-    private readonly IBookRepository _bookRepository;
-    public BookController(IBookRepository bookRepository)
+    private readonly IBookService _bookService;
+    public BookController(IBookService bookService)
     {
-        _bookRepository = bookRepository;
+        _bookService = bookService;
     }
 
     [HttpPost("add")]
     public IActionResult Add([FromBody] AddBookDto newBook)
     {
-        var bookExists = _bookRepository.BookExists(newBook.BookName, newBook.AuthorName);
-        if (bookExists)
+        var book = _bookService.Add(newBook);
+        if (book.ErrorStatus == ErrorStatus.Conflict)
         {
-            return BadRequest("This book already exists");
+            return Conflict(book);
         }
-
-        var book = new Book
-        {
-            BookName = newBook.BookName,
-            AuthorName = newBook.AuthorName,
-            PublishedDate = newBook.PublishedDate,
-            IsExist = true
-        };
-        _bookRepository.Add(book);
-        _bookRepository.SaveChanges();
-        return Ok($"{book.BookName} saved successfuly. ");
+        return Ok(book);
     }
 
     [HttpGet("Search")]
     public IActionResult Search([FromQuery] string? q = null)
     {
-        if (string.IsNullOrWhiteSpace(q))
+        var books = _bookService.Search(q);
+        return books.ErrorStatus switch
         {
-            return BadRequest("Please enter something to search... ");
-        }
-        var searchResult = _bookRepository.SearchByQuery(q);
-        var books = searchResult.Select(b => new ResponseBookDto
-        {
-            BookName = b.BookName,
-            AuthorName = b.AuthorName,
-            PublishedDate = b.PublishedDate,
-        }).ToList();
-        return Ok(books);
+            ErrorStatus.Validation => UnprocessableEntity(books.Message),
+            ErrorStatus.NotFound => NotFound(books.Message),
+            _ => Ok(books)
+        };
     }
 
     [HttpGet("{id}")]
     public IActionResult GetById([FromRoute] int id)
     {
-        var book = _bookRepository.GetById(id);
-        if (book == null)
+        var book = _bookService.GetById(id);
+        return book.ErrorStatus switch
         {
-            return NotFound("No book was found! ");
-        }
-        return Ok(new ResponseBookDto
-        {
-            BookName = book.BookName,
-            AuthorName = book.AuthorName,
-            PublishedDate = book.PublishedDate,
-        });
+            ErrorStatus.Validation => UnprocessableEntity(book.Message),
+            ErrorStatus.NotFound => NotFound(book.Message),
+            _ => Ok(book)
+        };
     }
 
     [HttpPut("{id}")]
-    public IActionResult Update([FromRoute] int id, [FromBody] ResponseBookDto updateBook)
+    public IActionResult Update([FromRoute] int id, [FromBody] AddBookDto updateBook)
     {
-        var book = _bookRepository.GetById(id);
-        if (book == null)
+        var book = _bookService.Update(id, updateBook);
+        return book.ErrorStatus switch
         {
-            return NotFound("this book does not exist");
-        }
-        var isExist = _bookRepository.BookExists(updateBook.BookName, updateBook.AuthorName , id);
-        if (isExist)
-        {
-            return BadRequest($" {updateBook.BookName} already exists");
-        }
-        book.BookName = updateBook.BookName;
-        book.AuthorName = updateBook.AuthorName;
-        book.PublishedDate = updateBook.PublishedDate;
-        _bookRepository.Update(book);
-        _bookRepository.SaveChanges();
-        return Ok("book updated successfuly. ");
+            ErrorStatus.Validation => UnprocessableEntity(book.Message),
+            ErrorStatus.NotFound => NotFound(book.Message),
+            ErrorStatus.Conflict => Conflict(book.Message),
+            _ => Ok(book)
+        };
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete([FromRoute] int id)
     {
-        var result = _bookRepository.Delete(id);
-        if(result == false)
+        var book = _bookService.Delete(id);
+        return book.ErrorStatus switch
         {
-            return NotFound("Book does not exist. ");
-        }
-        _bookRepository.SaveChanges();
-        return Ok("Book deleted successfuly");
+            ErrorStatus.Validation => UnprocessableEntity(book.Message),
+            ErrorStatus.NotFound => NotFound(book.Message),
+            _ => Ok(book)
+        };
     }
 
     [HttpDelete("deleteAll")]
     public IActionResult DeleteAll()
     {
-        var DeletedNums = _bookRepository.DeleteAll();
-        return Ok($"{DeletedNums} items deleted successfult! ");
+        var book = _bookService.DeleteAll();
+        return Ok(book);
     }
 
     [HttpGet("getAll")]
     public IActionResult GetAll()
     {
-        var allBooks = _bookRepository.GetAll();
-        return Ok(allBooks.Select(b => new ResponseBookDto
+        var books = _bookService.GetAll();
+        if (books.ErrorStatus == ErrorStatus.NotFound)
         {
-            BookName = b.BookName,
-            AuthorName = b.AuthorName,
-            PublishedDate = b.PublishedDate
-        }));
-
+            return NotFound(books);
+        }
+        return Ok(books);
     }
 }

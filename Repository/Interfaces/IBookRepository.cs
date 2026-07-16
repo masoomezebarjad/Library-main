@@ -7,7 +7,7 @@ namespace Library.Repository.Interfaces
     {
         public void Add(Book book);
         public void Update(Book book);
-        public bool Delete(int id);
+        public void Delete(Book book);
         public int DeleteAll();
         public Book? GetById(int id);
         public List<Book> SearchByQuery(string q);

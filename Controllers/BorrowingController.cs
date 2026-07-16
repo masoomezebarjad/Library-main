@@ -1,127 +1,92 @@
 ﻿using Library.Common;
 using Library.Models;
 using Library.Repository.Interfaces;
+using Library.Service.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-
+using Library.Service.Results;
 namespace Library.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
 public class BorrowingController : ControllerBase
 {
-    private readonly IBorrowingRepository _borrowingRepository;
-    public BorrowingController(IBorrowingRepository borrowingRepository)
+    private readonly IBorrowingService _borrowingService;
+    public BorrowingController(IBorrowingService borrowingService)
     {
-        _borrowingRepository = borrowingRepository;
-    }
-
-    [HttpPost("Add")]
-    public IActionResult Borrow([FromBody] BorrowingDto borrowingDto)
-    {
-        int userId = borrowingDto.UserId;
-        int bookId = borrowingDto.BookId;
-
-        ///error handling:
-        var userExists = _borrowingRepository.userexist(userId);
-        if (!userExists)
-        {
-            return NotFound("this user doesn't exist");
-        }
-
-        var bookExists = _borrowingRepository.bookExists(bookId);
-        if (!bookExists)
-        {
-            return NotFound("this book doesn't exist");
-        }
-
-        var bookIsBorrowed = _borrowingRepository.isBorrowed(bookId);
-        if (bookIsBorrowed)
-        {
-            return BadRequest($"this book is already borrowed! ");
-        }
-
-        Borrowing book = new()
-        {
-            UserId = userId,
-            BookId = bookId
-        };
-
-        _borrowingRepository.Add(book);
-        _borrowingRepository.SaveChanges();
-        return Ok();
-    }
-
-    [HttpGet("GetById/{id}")]
-    public IActionResult GetById ([FromRoute]int id)
-    {
-        var borrow = _borrowingRepository.GetById(id);
-        if (borrow == null)
-        {
-            return NotFound("this user does not exist");
-        }
-        return Ok(borrow);
-    }
-
-    [HttpGet("GetAll")]
-    public IActionResult GetAll()
-    {
-        var allBorrowings = _borrowingRepository.GetAll();
-        return Ok(allBorrowings);
+        _borrowingService = borrowingService;
     }
 
     [HttpGet("UserBorrowings/{id}")]
     public IActionResult GetUserBorrowings(int id)
     {
-        var userExists = _borrowingRepository.userexist(id);
-        if (!userExists)
+        var userBorrowings = _borrowingService.GetUserBorrowings(id);
+        return userBorrowings.ErrorStatus switch
         {
-            return NotFound("Such user does not exist, register first! ");
+            ErrorStatus.Validation => BadRequest(userBorrowings.Message),
+            ErrorStatus.NotFound => NotFound(userBorrowings.Message),
+            _ => Ok(userBorrowings)
+        };
+    }
+
+    [HttpPost("Add")]
+    public IActionResult Borrow([FromBody] BorrowingDto borrowingDto)
+    {
+        var borrowing = _borrowingService.Add(borrowingDto);
+        return borrowing.ErrorStatus switch
+        {
+            ErrorStatus.Conflict => Conflict(borrowing.Message),
+            ErrorStatus.NotFound => NotFound(borrowing.Message),
+            ErrorStatus.Validation => BadRequest(borrowing.Message),
+            _ => Ok(borrowing)
+        };
+    }
+
+    [HttpGet("GetById/{id}")]
+    public IActionResult GetById ([FromRoute]int id)
+    {
+        var borrow = _borrowingService.GetById(id);
+        return borrow.ErrorStatus switch
+        {
+            ErrorStatus.Validation => BadRequest(borrow.Message),
+            ErrorStatus.NotFound => NotFound(borrow.Message),
+            _ => Ok(borrow)
+        };
+    }
+
+    [HttpGet("GetAll")]
+    public IActionResult GetAll()
+    {
+        var allBorrowings = _borrowingService.GetAll();
+        if (allBorrowings.ErrorStatus == ErrorStatus.NotFound)
+        {
+            return NotFound(allBorrowings.Message);
         }
-        var userBorrowings = _borrowingRepository.GetUserBorrowings(id);
-        return Ok(userBorrowings);
+        return Ok(allBorrowings);
     }
 
     [HttpDelete("Delete{id}")]
     public IActionResult Delete([FromRoute]int id)
     {
-        var isDeleted = _borrowingRepository.Delete(id);
-        if (isDeleted == false)
+        var book = _borrowingService.Delete(id);
+        return book.ErrorStatus switch
         {
-            return NotFound("Borrowing not found! ");
-        }
-        _borrowingRepository.SaveChanges();
-        return Ok("Borrowing deleted successfuly. ");
+            ErrorStatus.Validation => BadRequest(book.Message),
+            ErrorStatus.NotFound => NotFound(book.Message),
+            _ => Ok()
+        };
     }
 
     [HttpPut("Return/{borrowingId}")]
     public IActionResult ReturnBook([FromRoute] int borrowingId ,[FromBody] BorrowingDto borrowingDto)
     {
-        int userId = borrowingDto.UserId;
-        int bookId = borrowingDto.BookId;
-
-        var borrowing = _borrowingRepository.GetById(borrowingId);
-        if (borrowing == null)
+        var book = _borrowingService.Return(borrowingId, borrowingDto);
+        return book.ErrorStatus switch
         {
-            return NotFound("borrowing not found! ");
-        }
-
-        var userExists = _borrowingRepository.userexist(userId);
-        if (userExists == false)
-        {
-            return NotFound("User not found! ");
-        }
-
-        var bookExists = _borrowingRepository.bookExists(bookId);
-        if (bookExists == false)
-        {
-            return NotFound("Book not found");
-        }
-
-        borrowing.ReturningDate = DateTime.UtcNow;
-        var book = _borrowingRepository.ReturnBook(borrowing);
-        _borrowingRepository.SaveChanges();
-        return Ok(book);
+            ErrorStatus.Validation => BadRequest(book.Message),
+            ErrorStatus.NotFound => NotFound(book.Message),
+            _ => Ok(book.Message)
+        };
     }
 
 }

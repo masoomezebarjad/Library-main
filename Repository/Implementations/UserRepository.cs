@@ -18,14 +18,14 @@ public class UserRepository : IUserRepository
         bool userExists = _context.Users.Any(u => u.Id == id);
         return userExists;
     }
-    public bool UserNameExists(string userName, int? ignoreduserId = null) /// this means : you can only enter username as input
-    {                                                                      /// and put nothing for id part , it will be null 
-        bool userNameExists = _context.Users.Any(u => u.UserName == userName && u.Id != ignoreduserId);
+    public bool UserNameExists(string userName, int? ignoredUserId = null) 
+    {                                                                     
+        bool userNameExists = _context.Users.Any(u => u.UserName == userName && u.Id != ignoredUserId);
         return userNameExists;
     }
-    public bool EmailExists(string email, int? ignoreduserId = null)
+    public bool EmailExists(string email, int? ignoredUserId = null)
     {
-        bool emailExists = _context.Users.Any(u => u.Email == email && u.Id != ignoreduserId);
+        bool emailExists = _context.Users.Any(u => u.Email == email && u.Id != ignoredUserId);
         return emailExists;
     }
 
@@ -35,15 +35,9 @@ public class UserRepository : IUserRepository
         _context.Users.Add(user);
     }
 
-    public bool Delete(int id)
+    public void Delete(User user)
     {
-        var user = _context.Users.Find(id);
-        if (user == null)
-        {
-            return false;
-        }
         _context.Users.Remove(user);
-        return true;
     }
 
     public List<User> GetAll()

@@ -19,7 +19,7 @@ public class BorrowingRepository : IBorrowingRepository
         var exists = _context.Books.Any(b => b.Id == bookId);
         return exists;
     }
-    public bool userexist(int userId)
+    public bool userExist(int userId)
     {
         var exists = _context.Users.Any(u => u.Id == userId);
         return exists;
@@ -64,14 +64,9 @@ public class BorrowingRepository : IBorrowingRepository
         return bookList;
     }
 
-    public bool Delete(int id)
+    public void Delete(Borrowing borrowing)
     {
-        var borrowing = _context.Borrowings.Find(id);
-        if (borrowing == null)
-        {
-            return false;
-        }
-        return true;
+        _context.Remove(borrowing);
     }
     public Borrowing ReturnBook (Borrowing borrowing)
     {

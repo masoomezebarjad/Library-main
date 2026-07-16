@@ -2,6 +2,9 @@
 using Library.Models;
 using Library.Repository.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Library.Service.Results;
+using Library.Service.Interfaces;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Library.Controllers;
 
@@ -9,52 +12,35 @@ namespace Library.Controllers;
 [ApiController]
 public class UserController : ControllerBase
 {
-    private readonly IUserRepository _userRepository;
-    public UserController( IUserRepository userRepository)
+    ///note! => have a repetitive result in all of the methods, icluding errorStatus and place, and data.
+    private readonly IUserService _userService;
+    public UserController(IUserService userService)
     {
-        _userRepository = userRepository;
+        _userService = userService;
     }
 
     [HttpPost("Registration")]
     public IActionResult UserRegistration([FromBody] UserRegistrationDto newUser)
     {
-        var emailExists = _userRepository.EmailExists(newUser.Email);
-        if (emailExists)
-        {
-            return BadRequest("This email already exists, enter another one...");
-        }
+        var user = _userService.Add(newUser);
 
-        var userNameExists = _userRepository.UserNameExists(newUser.UserName);
-        if (userNameExists)
+        return user.ErrorStatus switch
         {
-            return BadRequest("This username already exists, enter another one...");
-        }
-        var nationalCodeExists = _userRepository.NationalCodeExists(newUser.NationalCode);
-        if(nationalCodeExists)
-        {
-            return BadRequest("this nationalCode already exists! ");
-        }
+            ErrorStatus.Conflict => Conflict(user.Message),
+            ErrorStatus.NotFound => NotFound(user.Message),
+            ErrorStatus.Validation => UnprocessableEntity(user.Message),
+            _ => Ok(user)
+        };
 
-        User NewRegistration = new();
-        NewRegistration.Name = newUser.Name;
-        NewRegistration.Password = newUser.Password;
-        NewRegistration.Email = newUser.Email;
-        NewRegistration.UserName = newUser.UserName;
-        NewRegistration.NationalCode = newUser.NationalCode;
-        _userRepository.Add(NewRegistration);
-        _userRepository.SaveChanges();
-
-        ///result:
-        return Ok( $"User {NewRegistration.Name} registered successfuly.");
     }
 
     [HttpGet("GetById/{id}")]
     public IActionResult GetUserById([FromRoute] int id)
     {
-        var user = _userRepository.GetById(id);
-        if (user == null)
+        var user = _userService.GetById(id);
+        if (user.ErrorStatus == ErrorStatus.NotFound)
         {
-            return NotFound("User not found");
+            return NotFound(user.Message);
         }
         return Ok(user);  /// if you have password hash in your table , don't return all of the object.
     }
@@ -62,10 +48,10 @@ public class UserController : ControllerBase
     [HttpGet("Get/{nationalCode}")]
     public IActionResult GetByNationalCode(string nationalCode)
     {
-        var user = _userRepository.GetByNationalCode(nationalCode);
-        if(user == null)
+        var user = _userService.GetByNationalCode(nationalCode);
+        if (user.ErrorStatus == ErrorStatus.NotFound)
         {
-            return NotFound("such user doen not exist! register first. ");
+            return NotFound(user.Message);
         }
         return Ok(user);
     }
@@ -73,64 +59,35 @@ public class UserController : ControllerBase
     [HttpGet("all")]
     public IActionResult GetAllUsers()
     {
-        var allUsers =_userRepository.GetAll();
+        var allUsers = _userService.GetAll();
+        if (!allUsers.Success)
+        {
+            return NotFound();
+        }
         return Ok(allUsers);
     }
 
     [HttpPut("{id}")]
-    public IActionResult UpdateUser([FromRoute] int id, [FromBody] UserRegistrationDto updateUser)
+    public IActionResult UpdateUser([FromRoute] int id, [FromBody] UserRegistrationDto UserInfo)
     {
-
-        var  user = _userRepository.GetById(id);
-        if (user == null)
+        var user = _userService.Update(id, UserInfo);
+        return user.ErrorStatus switch
         {
-            return NotFound("User not found");
-        }
-
-        var userNameExists = _userRepository.UserNameExists(updateUser.UserName, id);
-        if (userNameExists)
-        {
-            return BadRequest("This UserName already exist, pick another one ...");
-        }
-
-        var emailExists = _userRepository.EmailExists(updateUser.Email , id);
-        if (emailExists)
-        {
-            return BadRequest("This email already exists, enter another one...");
-        }
-        
-        var nationalCodeExists = _userRepository.NationalCodeExists(updateUser.NationalCode , id);
-        if (nationalCodeExists)
-        {
-            return BadRequest("this nationalcode already Exists , please enter another one! ");
-        }
-
-        if (updateUser.Password.Length < 8)
-        {
-            return BadRequest("Weak password, password must have at least 8 character!");
-        }
-
-        ///body of code:
-        user.Name = updateUser.Name;
-        user.Password = updateUser.Password;
-        user.Email = updateUser.Email;
-        user.UserName = updateUser.UserName;
-        user.NationalCode = updateUser.NationalCode;
-        _userRepository.Update(user);
-        _userRepository.SaveChanges();
-
-        return Ok($"User {user.Name} updated successfuly");    /// if you have password hash in your table , don't return all of the object.
+            ErrorStatus.Conflict => Conflict(user),
+            ErrorStatus.NotFound => NotFound(user),
+            ErrorStatus.Validation => UnprocessableEntity(user),
+            _ => Ok(user)
+        };
     }
 
     [HttpDelete("{id}")]
     public IActionResult DeleteUser([FromRoute] int id)
     {
-        bool Delete = _userRepository.Delete(id);
-        if (Delete == false)
+        var user = _userService.Delete(id);
+        if (user.ErrorStatus == ErrorStatus.NotFound)
         {
-            return NotFound("user not found!");
+            return NotFound(user.Message);
         }
-        _userRepository.SaveChanges();
-        return Ok($"User deleted successfuly." );
+        return Ok(user);
     }
 }

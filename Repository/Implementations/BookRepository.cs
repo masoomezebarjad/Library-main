@@ -30,15 +30,9 @@ namespace Library.Repository.Implementations
 
         }
 
-        public bool Delete(int id)
+        public void Delete(Book book)
         {
-            var book = _context.Books.Find(id);
-            if (book == null)
-            {
-                return false;
-            }
             _context.Remove(book);
-            return true;
         }
 
         public int DeleteAll()

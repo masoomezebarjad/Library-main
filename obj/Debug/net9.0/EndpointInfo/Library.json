@@ -98,17 +98,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ResponseBookDto"
+                "$ref": "#/components/schemas/AddBookDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/ResponseBookDto"
+                "$ref": "#/components/schemas/AddBookDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/ResponseBookDto"
+                "$ref": "#/components/schemas/AddBookDto"
               }
             }
           }
@@ -157,6 +157,29 @@
       "get": {
         "tags": [
           "Book"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Borrowing/UserBorrowings/{id}": {
+      "get": {
+        "tags": [
+          "Borrowing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -223,29 +246,6 @@
       "get": {
         "tags": [
           "Borrowing"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Borrowing/UserBorrowings/{id}": {
-      "get": {
-        "tags": [
-          "Borrowing"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
         ],
         "responses": {
           "200": {
@@ -506,29 +506,6 @@
           "bookId": {
             "type": "integer",
             "format": "int32"
-          }
-        },
-        "additionalProperties": false
-      },
-      "ResponseBookDto": {
-        "required": [
-          "authorName",
-          "bookName"
-        ],
-        "type": "object",
-        "properties": {
-          "bookName": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "authorName": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "publishedDate": {
-            "type": "string",
-            "format": "date",
-            "nullable": true
           }
         },
         "additionalProperties": false

@@ -30,7 +30,7 @@
       },
       {
         "Name": "updateBook",
-        "Type": "Library.Dtos.ResponseBookDto",
+        "Type": "Library.Dtos.AddBookDto",
         "IsRequired": true
       }
     ],
@@ -213,7 +213,7 @@
         "IsRequired": true
       },
       {
-        "Name": "updateUser",
+        "Name": "UserInfo",
         "Type": "Library.Dtos.UserRegistrationDto",
         "IsRequired": true
       }
