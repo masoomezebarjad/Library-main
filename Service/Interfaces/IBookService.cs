@@ -1,6 +1,7 @@
 ﻿using Library.Dtos;
 using Library.Models;
-using Library.Service.Results;
+using Library.Results;
+
 namespace Library.Service.Interfaces;
 
 public interface IBookService

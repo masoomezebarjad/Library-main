@@ -280,6 +280,16 @@
   },
   {
     "ContainingType": "Library.Controllers.UserController",
+    "Method": "testError",
+    "RelativePath": "api/User/middleWareTest",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Library.Controllers.UserController",
     "Method": "UserRegistration",
     "RelativePath": "api/User/Registration",
     "HttpMethod": "POST",

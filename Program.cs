@@ -1,9 +1,10 @@
 using Library.Data;
-using Library.Repository.Interfaces;
+using Library.Middlewares;
 using Library.Repository.Implementations;
-using Microsoft.EntityFrameworkCore;
-using Library.Service.Interfaces;
+using Library.Repository.Interfaces;
 using Library.Service.Implementations;
+using Library.Service.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +12,6 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-//builder.Services.AddOpenApi();
 builder.Services.AddDbContext<LibraryDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("LibraryConnection")));
 
@@ -23,6 +23,8 @@ builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<IBorrowingService, BorrowingService>();
 
 var app = builder.Build();
+
+app.UseMiddleware<GlobalExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {

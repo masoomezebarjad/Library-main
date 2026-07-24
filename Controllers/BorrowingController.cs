@@ -4,7 +4,7 @@ using Library.Repository.Interfaces;
 using Library.Service.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Library.Service.Results;
+using Library.Results;
 namespace Library.Controllers;
 
 [Route("api/[controller]")]

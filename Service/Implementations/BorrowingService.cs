@@ -2,8 +2,8 @@
 using Library.Models;
 using Library.QueryModels.BookQuery;
 using Library.Repository.Interfaces;
+using Library.Results;
 using Library.Service.Interfaces;
-using Library.Service.Results;
 
 namespace Library.Service.Implementations;
 

@@ -1,4 +1,4 @@
-﻿namespace Library.Service.Results;
+﻿namespace Library.Results;
 
 public class ServiceResult
 {

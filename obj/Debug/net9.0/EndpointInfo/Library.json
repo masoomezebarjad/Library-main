@@ -319,6 +319,18 @@
         }
       }
     },
+    "/api/User/middleWareTest": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/User/Registration": {
       "post": {
         "tags": [

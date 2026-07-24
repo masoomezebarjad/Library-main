@@ -1,7 +1,8 @@
 ﻿using Library.Common;
 using Library.Models;
 using Library.QueryModels.BookQuery;
-using Library.Service.Results;
+using Library.Results;
+
 namespace Library.Service.Interfaces;
 
 public interface IBorrowingService

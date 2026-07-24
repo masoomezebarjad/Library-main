@@ -1,8 +1,8 @@
 ﻿using Library.Dtos;
 using Library.Models;
 using Library.Repository.Interfaces;
+using Library.Results;
 using Library.Service.Interfaces;
-using Library.Service.Results;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.Data.SqlClient;
 
