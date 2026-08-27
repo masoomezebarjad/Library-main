@@ -1,6 +1,16 @@
 [
   {
     "ContainingType": "Library.Controllers.BookController",
+    "Method": "GetAll",
+    "RelativePath": "api/Book",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Library.Controllers.BookController",
     "Method": "GetById",
     "RelativePath": "api/Book/{id}",
     "HttpMethod": "GET",
@@ -71,7 +81,7 @@
   {
     "ContainingType": "Library.Controllers.BookController",
     "Method": "DeleteAll",
-    "RelativePath": "api/Book/deleteAll",
+    "RelativePath": "api/Book/delete-all",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -80,18 +90,8 @@
   },
   {
     "ContainingType": "Library.Controllers.BookController",
-    "Method": "GetAll",
-    "RelativePath": "api/Book/getAll",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Library.Controllers.BookController",
     "Method": "Search",
-    "RelativePath": "api/Book/Search",
+    "RelativePath": "api/Book/search",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -107,7 +107,7 @@
   {
     "ContainingType": "Library.Controllers.BorrowingController",
     "Method": "Borrow",
-    "RelativePath": "api/Borrowing/Add",
+    "RelativePath": "api/Borrowing",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -122,8 +122,34 @@
   },
   {
     "ContainingType": "Library.Controllers.BorrowingController",
+    "Method": "GetAll",
+    "RelativePath": "api/Borrowing",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Library.Controllers.BorrowingController",
+    "Method": "GetById",
+    "RelativePath": "api/Borrowing/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Library.Controllers.BorrowingController",
     "Method": "Delete",
-    "RelativePath": "api/Borrowing/Delete{id}",
+    "RelativePath": "api/Borrowing/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -138,34 +164,8 @@
   },
   {
     "ContainingType": "Library.Controllers.BorrowingController",
-    "Method": "GetAll",
-    "RelativePath": "api/Borrowing/GetAll",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Library.Controllers.BorrowingController",
-    "Method": "GetById",
-    "RelativePath": "api/Borrowing/GetById/{id}",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Int32",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Library.Controllers.BorrowingController",
     "Method": "ReturnBook",
-    "RelativePath": "api/Borrowing/Return/{borrowingId}",
+    "RelativePath": "api/Borrowing/return/{borrowingId}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -186,7 +186,7 @@
   {
     "ContainingType": "Library.Controllers.BorrowingController",
     "Method": "GetUserBorrowings",
-    "RelativePath": "api/Borrowing/UserBorrowings/{id}",
+    "RelativePath": "api/Borrowing/user-borrowings/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -276,16 +276,6 @@
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Library.Controllers.UserController",
-    "Method": "testError",
-    "RelativePath": "api/User/middleWareTest",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
     "ReturnTypes": []
   },
   {

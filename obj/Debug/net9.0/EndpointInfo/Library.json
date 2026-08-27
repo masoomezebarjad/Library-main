@@ -36,7 +36,7 @@
         }
       }
     },
-    "/api/Book/Search": {
+    "/api/Book/search": {
       "get": {
         "tags": [
           "Book"
@@ -141,7 +141,7 @@
         }
       }
     },
-    "/api/Book/deleteAll": {
+    "/api/Book/delete-all": {
       "delete": {
         "tags": [
           "Book"
@@ -153,7 +153,7 @@
         }
       }
     },
-    "/api/Book/getAll": {
+    "/api/Book": {
       "get": {
         "tags": [
           "Book"
@@ -165,7 +165,7 @@
         }
       }
     },
-    "/api/Borrowing/UserBorrowings/{id}": {
+    "/api/Borrowing/user-borrowings/{id}": {
       "get": {
         "tags": [
           "Borrowing"
@@ -188,7 +188,7 @@
         }
       }
     },
-    "/api/Borrowing/Add": {
+    "/api/Borrowing": {
       "post": {
         "tags": [
           "Borrowing"
@@ -217,9 +217,19 @@
             "description": "OK"
           }
         }
+      },
+      "get": {
+        "tags": [
+          "Borrowing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       }
     },
-    "/api/Borrowing/GetById/{id}": {
+    "/api/Borrowing/{id}": {
       "get": {
         "tags": [
           "Borrowing"
@@ -240,21 +250,7 @@
             "description": "OK"
           }
         }
-      }
-    },
-    "/api/Borrowing/GetAll": {
-      "get": {
-        "tags": [
-          "Borrowing"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Borrowing/Delete{id}": {
+      },
       "delete": {
         "tags": [
           "Borrowing"
@@ -277,7 +273,7 @@
         }
       }
     },
-    "/api/Borrowing/Return/{borrowingId}": {
+    "/api/Borrowing/return/{borrowingId}": {
       "put": {
         "tags": [
           "Borrowing"
@@ -312,18 +308,6 @@
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/User/middleWareTest": {
-      "get": {
-        "tags": [
-          "User"
-        ],
         "responses": {
           "200": {
             "description": "OK"

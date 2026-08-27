@@ -21,19 +21,19 @@ public class UserService : IUserService
         var emailExists = _userRepository.EmailExists(newUser.Email);
         if (emailExists)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.Conflict,"Email already Exists! ");
+            return ServiceResult<User>.Failure(ErrorStatus.Conflict, "duplicate_email");
         }
 
         var userNameExists = _userRepository.UserNameExists(newUser.UserName);
         if (userNameExists)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.Conflict,"This username already exists, enter another one...");
+            return ServiceResult<User>.Failure(ErrorStatus.Conflict, "duplicate_username");
         }
 
         var nationalCodeExists = _userRepository.NationalCodeExists(newUser.NationalCode);
         if (nationalCodeExists)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.Conflict,"this nationalCode already exists! ");
+            return ServiceResult<User>.Failure(ErrorStatus.Conflict, "duplicate_nationalCode");
         }
 
         User user = new();
@@ -52,7 +52,7 @@ public class UserService : IUserService
         var user = _userRepository.GetById(id);
         if (user == null)
         {
-            return ServiceResult.Failure(ErrorStatus.NotFound,"User not found");
+            return ServiceResult.Failure(ErrorStatus.NotFound,"user_not_found");
         }
         _userRepository.Delete(user);
         _userRepository.SaveChanges();
@@ -64,7 +64,7 @@ public class UserService : IUserService
         var allUsers = _userRepository.GetAll();
         if (allUsers.Count == 0)
         {
-            return ServiceResult<List<User>>.Failure(ErrorStatus.NotFound,"No user was found! ");
+            return ServiceResult<List<User>>.Failure(ErrorStatus.NotFound,"user_not_found");
         }
         return ServiceResult<List<User>>.Ok(allUsers);
     }
@@ -74,7 +74,7 @@ public class UserService : IUserService
         var user = _userRepository.GetById(id);
         if (user == null)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.NotFound, "User not found! ");
+            return ServiceResult<User>.Failure(ErrorStatus.NotFound, "user_not_found");
         }
         return ServiceResult<User>.Ok(user);
     }
@@ -84,7 +84,7 @@ public class UserService : IUserService
         var user = _userRepository.GetByNationalCode(nationalCode);
         if (user == null)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.NotFound, "User not found! ");
+            return ServiceResult<User>.Failure(ErrorStatus.NotFound, "user_not_found");
         }
         return ServiceResult<User>.Ok(user);
     }
@@ -94,30 +94,30 @@ public class UserService : IUserService
         var user = _userRepository.GetById(id);
         if (user == null)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.NotFound, "User not found");
+            return ServiceResult<User>.Failure(ErrorStatus.NotFound, "user_not_found");
         }
 
         var userNameExists = _userRepository.UserNameExists(updateUser.UserName, id);
         if (userNameExists)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.Conflict, "This UserName already exist, pick another one ...");
+            return ServiceResult<User>.Failure(ErrorStatus.Conflict,"duplicate_username", "This UserName already exist, pick another one ...");
         }
 
         var emailExists = _userRepository.EmailExists(updateUser.Email, id);
         if (emailExists)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.Conflict, "This email already exists, enter another one...");
+            return ServiceResult<User>.Failure(ErrorStatus.Conflict,"duplicate_email" ,"This email already exists, enter another one...");
         }
 
         var nationalCodeExists = _userRepository.NationalCodeExists(updateUser.NationalCode, id);
         if (nationalCodeExists)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.Conflict, "this nationalcode already Exists , please enter another one! ");
+            return ServiceResult<User>.Failure(ErrorStatus.Conflict, "duplicate_nationalCode","this nationalcode already Exists , please enter another one! ");
         }
 
         if (updateUser.Password.Length < 8)
         {
-            return ServiceResult<User>.Failure(ErrorStatus.Validation, "Weak password, password must have at least 8 character!");
+            return ServiceResult<User>.Failure(ErrorStatus.Validation,"invalid_password", "Weak password, password must have at least 8 character!");
         }
 
         user.Name = updateUser.Name;

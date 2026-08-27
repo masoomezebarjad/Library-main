@@ -5,16 +5,16 @@ using Microsoft.AspNetCore.Mvc;
 using Library.Service.Interfaces;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Library.Results;
+using Library.Mapper;
 
 namespace Library.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class UserController : ControllerBase
+public class UserController : BaseController
 {
-    ///note! => have a repetitive result in all of the methods, icluding errorStatus and place, and data.
     private readonly IUserService _userService;
-    public UserController(IUserService userService)
+    public UserController(IUserService userService, IResultMapper resultMapper) : base(resultMapper)
     {
         _userService = userService;
     }
@@ -22,72 +22,36 @@ public class UserController : ControllerBase
     [HttpPost("Registration")]
     public IActionResult UserRegistration([FromBody] UserRegistrationDto newUser)
     {
-        var user = _userService.Add(newUser);
-
-        return user.ErrorStatus switch
-        {
-            ErrorStatus.Conflict => Conflict(user.Message),
-            ErrorStatus.NotFound => NotFound(user.Message),
-            ErrorStatus.Validation => UnprocessableEntity(user.Message),
-            _ => Ok(user)
-        };
-
+        return ToActionResult(_userService.Add(newUser));
     }
 
     [HttpGet("GetById/{id}")]
     public IActionResult GetUserById([FromRoute] int id)
     {
-        var user = _userService.GetById(id);
-        if (user.ErrorStatus == ErrorStatus.NotFound)
-        {
-            return NotFound(user.Message);
-        }
-        return Ok(user);  /// if you have password hash in your table , don't return all of the object.
+        return ToActionResult(_userService.GetById(id));
     }
 
     [HttpGet("Get/{nationalCode}")]
     public IActionResult GetByNationalCode(string nationalCode)
     {
-        var user = _userService.GetByNationalCode(nationalCode);
-        if (user.ErrorStatus == ErrorStatus.NotFound)
-        {
-            return NotFound(user.Message);
-        }
-        return Ok(user);
+        return ToActionResult(_userService.GetByNationalCode(nationalCode));
     }
 
     [HttpGet("all")]
     public IActionResult GetAllUsers()
     {
-        var allUsers = _userService.GetAll();
-        if (!allUsers.Success)
-        {
-            return NotFound();
-        }
-        return Ok(allUsers);
+        return ToActionResult(_userService.GetAll());
     }
 
     [HttpPut("{id}")]
     public IActionResult UpdateUser([FromRoute] int id, [FromBody] UserRegistrationDto UserInfo)
     {
-        var user = _userService.Update(id, UserInfo);
-        return user.ErrorStatus switch
-        {
-            ErrorStatus.Conflict => Conflict(user),
-            ErrorStatus.NotFound => NotFound(user),
-            ErrorStatus.Validation => UnprocessableEntity(user),
-            _ => Ok(user)
-        };
+        return ToActionResult(_userService.Update(id, UserInfo));
     }
 
     [HttpDelete("{id}")]
     public IActionResult DeleteUser([FromRoute] int id)
     {
-        var user = _userService.Delete(id);
-        if (user.ErrorStatus == ErrorStatus.NotFound)
-        {
-            return NotFound(user.Message);
-        }
-        return Ok(user);
+        return ToActionResult(_userService.Delete(id));
     }
 }

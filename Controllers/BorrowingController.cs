@@ -1,92 +1,53 @@
 ﻿using Library.Common;
-using Library.Models;
-using Library.Repository.Interfaces;
+using Library.Mapper;
 using Library.Service.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Library.Results;
 namespace Library.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class BorrowingController : ControllerBase
+public class BorrowingController : BaseController
 {
     private readonly IBorrowingService _borrowingService;
-    public BorrowingController(IBorrowingService borrowingService)
+    public BorrowingController(IBorrowingService borrowingService, IResultMapper resultMapper) : base(resultMapper)
     {
         _borrowingService = borrowingService;
     }
 
-    [HttpGet("UserBorrowings/{id}")]
+    [HttpGet("user-borrowings/{id}")]
     public IActionResult GetUserBorrowings(int id)
     {
-        var userBorrowings = _borrowingService.GetUserBorrowings(id);
-        return userBorrowings.ErrorStatus switch
-        {
-            ErrorStatus.Validation => BadRequest(userBorrowings.Message),
-            ErrorStatus.NotFound => NotFound(userBorrowings.Message),
-            _ => Ok(userBorrowings)
-        };
+        return ToActionResult(_borrowingService.GetUserBorrowings(id));
     }
 
-    [HttpPost("Add")]
+    [HttpPost]
     public IActionResult Borrow([FromBody] BorrowingDto borrowingDto)
     {
-        var borrowing = _borrowingService.Add(borrowingDto);
-        return borrowing.ErrorStatus switch
-        {
-            ErrorStatus.Conflict => Conflict(borrowing.Message),
-            ErrorStatus.NotFound => NotFound(borrowing.Message),
-            ErrorStatus.Validation => BadRequest(borrowing.Message),
-            _ => Ok(borrowing)
-        };
+        return ToActionResult(_borrowingService.Add(borrowingDto));
     }
 
-    [HttpGet("GetById/{id}")]
+    [HttpGet("{id}")]
     public IActionResult GetById ([FromRoute]int id)
     {
-        var borrow = _borrowingService.GetById(id);
-        return borrow.ErrorStatus switch
-        {
-            ErrorStatus.Validation => BadRequest(borrow.Message),
-            ErrorStatus.NotFound => NotFound(borrow.Message),
-            _ => Ok(borrow)
-        };
+        return ToActionResult(_borrowingService.GetById(id));
     }
 
-    [HttpGet("GetAll")]
+    [HttpGet]
     public IActionResult GetAll()
     {
-        var allBorrowings = _borrowingService.GetAll();
-        if (allBorrowings.ErrorStatus == ErrorStatus.NotFound)
-        {
-            return NotFound(allBorrowings.Message);
-        }
-        return Ok(allBorrowings);
+        return ToActionResult( _borrowingService.GetAll());
     }
 
-    [HttpDelete("Delete{id}")]
+    [HttpDelete("{id}")]
     public IActionResult Delete([FromRoute]int id)
     {
-        var book = _borrowingService.Delete(id);
-        return book.ErrorStatus switch
-        {
-            ErrorStatus.Validation => BadRequest(book.Message),
-            ErrorStatus.NotFound => NotFound(book.Message),
-            _ => Ok()
-        };
+        return ToActionResult(_borrowingService.Delete(id));
     }
 
-    [HttpPut("Return/{borrowingId}")]
+    [HttpPut("return/{borrowingId}")]
     public IActionResult ReturnBook([FromRoute] int borrowingId ,[FromBody] BorrowingDto borrowingDto)
     {
-        var book = _borrowingService.Return(borrowingId, borrowingDto);
-        return book.ErrorStatus switch
-        {
-            ErrorStatus.Validation => BadRequest(book.Message),
-            ErrorStatus.NotFound => NotFound(book.Message),
-            _ => Ok(book.Message)
-        };
+        return ToActionResult(_borrowingService.Return(borrowingId, borrowingDto));
     }
 
 }

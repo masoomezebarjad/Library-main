@@ -1,4 +1,5 @@
 using Library.Data;
+using Library.Mapper;
 using Library.Middlewares;
 using Library.Repository.Implementations;
 using Library.Repository.Interfaces;
@@ -21,6 +22,7 @@ builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<IBorrowingService, BorrowingService>();
+builder.Services.AddScoped<IResultMapper, ResultMapper>();
 
 var app = builder.Build();
 

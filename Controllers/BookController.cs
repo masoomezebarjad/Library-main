@@ -1,103 +1,62 @@
-﻿using Library.Data;
-using Library.Dtos;
+﻿using Library.Dtos;
+using Library.Mapper;
 using Library.Models;
-using Library.Repository.Interfaces;
 using Library.Results;
 using Library.Service.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using static System.Reflection.Metadata.BlobBuilder;
 
 
 namespace Library.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class BookController : ControllerBase
+public class BookController : BaseController
 {
     private readonly IBookService _bookService;
-    public BookController(IBookService bookService)
-    {
+    public BookController(IBookService bookService, IResultMapper resultMapper) : base(resultMapper)
+    { 
         _bookService = bookService;
     }
 
     [HttpPost("add")]
     public IActionResult Add([FromBody] AddBookDto newBook)
     {
-        var book = _bookService.Add(newBook);
-        if (book.ErrorStatus == ErrorStatus.Conflict)
-        {
-            return Conflict(book);
-        }
-        return Ok(book);
+        return ToActionResult(_bookService.Add(newBook));
     }
 
-    [HttpGet("Search")]
+    [HttpGet("search")]
     public IActionResult Search([FromQuery] string? q = null)
     {
-        var books = _bookService.Search(q);
-        return books.ErrorStatus switch
-        {
-            ErrorStatus.Validation => UnprocessableEntity(books.Message),
-            ErrorStatus.NotFound => NotFound(books.Message),
-            _ => Ok(books)
-        };
+        return ToActionResult(_bookService.Search(q));
     }
 
     [HttpGet("{id}")]
     public IActionResult GetById([FromRoute] int id)
     {
-        var book = _bookService.GetById(id);
-        return book.ErrorStatus switch
-        {
-            ErrorStatus.Validation => UnprocessableEntity(book.Message),
-            ErrorStatus.NotFound => NotFound(book.Message),
-            _ => Ok(book)
-        };
+        return ToActionResult(_bookService.GetById(id));
     }
 
     [HttpPut("{id}")]
     public IActionResult Update([FromRoute] int id, [FromBody] AddBookDto updateBook)
     {
-        var book = _bookService.Update(id, updateBook);
-        return book.ErrorStatus switch
-        {
-            ErrorStatus.Validation => UnprocessableEntity(book.Message),
-            ErrorStatus.NotFound => NotFound(book.Message),
-            ErrorStatus.Conflict => Conflict(book.Message),
-            _ => Ok(book)
-        };
+        return ToActionResult(_bookService.Update(id, updateBook));
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete([FromRoute] int id)
     {
-        var book = _bookService.Delete(id);
-        return book.ErrorStatus switch
-        {
-            ErrorStatus.Validation => UnprocessableEntity(book.Message),
-            ErrorStatus.NotFound => NotFound(book.Message),
-            _ => Ok(book)
-        };
+        return ToActionResult(_bookService.Delete(id));
     }
 
-    [HttpDelete("deleteAll")]
+    [HttpDelete("delete-all")]
     public IActionResult DeleteAll()
     {
-        var book = _bookService.DeleteAll();
-        return Ok(book);
+        return ToActionResult(_bookService.DeleteAll());
     }
 
-    [HttpGet("getAll")]
+    [HttpGet]
     public IActionResult GetAll()
     {
-        var books = _bookService.GetAll();
-        if (books.ErrorStatus == ErrorStatus.NotFound)
-        {
-            return NotFound(books);
-        }
-        return Ok(books);
+        return ToActionResult(_bookService.GetAll());
     }
 }
