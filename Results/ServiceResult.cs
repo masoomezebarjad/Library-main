@@ -2,13 +2,14 @@
 
 public class ServiceResult
 {
-    ///removing the setter means that you only can set a value in property while constructor is executing , and nowhere else. 
+    ///removing set; means that you can only set a value in property while constructor is executing , and nowhere else. 
     public bool Success { get; }
     public ErrorStatus ErrorStatus { get; }
     public string? ErrorCode { get; }
+    public List<string>? DuplicateList { get; }
     public string? Message { get; }
 
-    protected ServiceResult(bool success, ErrorStatus errorStatus, string? errorCode = null, string? message = null)
+    protected ServiceResult(bool success, ErrorStatus errorStatus, string? errorCode = null, string? message = null, List<string>? duplicateList = null)
     {
         if (!Enum.IsDefined(typeof(ErrorStatus), errorStatus))
         {
@@ -41,32 +42,34 @@ public class ServiceResult
         ErrorStatus = errorStatus;
         ErrorCode = errorCode;
         Message = message;
+        DuplicateList = duplicateList;
     }
     public static ServiceResult Ok(string? message = null)
     {
-        return new ServiceResult(true, ErrorStatus.None, null, message);
+        return new ServiceResult(true, ErrorStatus.None, null, message, null);
     }
-    public static ServiceResult Failure(ErrorStatus errorStatus, string errorCode, string? message = null)
+    public static ServiceResult Failure(ErrorStatus errorStatus, string errorCode, string? message = null,
+                                        List<string>? duplicateList = null)
     {
-        return new ServiceResult(false, errorStatus, errorCode, message);
+        return new ServiceResult(false, errorStatus, errorCode, message, duplicateList);
     }
 }
 
 public class ServiceResult<T> : ServiceResult
 {
     public T? Data { get; }
-    private ServiceResult(bool success, ErrorStatus errorStatus, string? errorCode, T? data, string? message = null)
-        : base(success, errorStatus, errorCode, message)
+    private ServiceResult(bool success, ErrorStatus errorStatus, string? errorCode, T? data, string? message = null, List<string>? duplicateList = null)
+        : base(success, errorStatus, errorCode, message, duplicateList)
     {
         Data = data;
     }
     public static ServiceResult<T> Ok(T data, string? message = null)
     {
         ArgumentNullException.ThrowIfNull(data);
-        return new ServiceResult<T>(true, ErrorStatus.None, null, data, message);
+        return new ServiceResult<T>(true, ErrorStatus.None, null, data, message, null);
     }
-    public static new ServiceResult<T> Failure(ErrorStatus errorStatus, string errorCode, string? message = null)
+    public static new ServiceResult<T> Failure(ErrorStatus errorStatus, string errorCode, string? message = null, List<string>? duplicateList = null)
     {
-        return new ServiceResult<T>(false, errorStatus, errorCode, default, message);
+        return new ServiceResult<T>(false, errorStatus, errorCode, default, message, duplicateList);
     }
 }

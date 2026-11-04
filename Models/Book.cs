@@ -13,9 +13,9 @@ public partial class Book
 
     public DateOnly? PublishedDate { get; set; }
 
-    public bool Activation { get; set; }
+    public bool IsActive { get; set; } = true;
 
-    public bool IsExist { get; set; }
+    public bool IsDeleted { get; set; } = false;
 
     public virtual ICollection<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
 }

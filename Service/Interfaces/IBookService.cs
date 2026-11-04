@@ -11,6 +11,8 @@ public interface IBookService
     ServiceResult<ResponseBookDto> GetById(int id);
     ServiceResult<Book> Update(int id, AddBookDto book);
     ServiceResult Delete(int id);
-    ServiceResult<int> DeleteAll();
+    ServiceResult DeleteAll();
     ServiceResult<List<ResponseBookDto>> GetAll();
+    ServiceResult RestoreById(int id);
+    ServiceResult RestoreByBookInfo(string bookName, string authorName);
 }

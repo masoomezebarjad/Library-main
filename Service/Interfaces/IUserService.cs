@@ -13,4 +13,8 @@ public interface IUserService
     ServiceResult<List<User>> GetAll();
     ServiceResult<User> Update(int id, UserRegistrationDto updateUser);
     ServiceResult Delete(int id);
+    ServiceResult RestoreByNationalCode(string nationalCode);
+    ServiceResult RestoreById(int id);
+    public ServiceResult ChangeDeletedUserName(string username, string nationalCode);
+    public ServiceResult ChangeDeletedEmail(string email, string nationalCode);
 }

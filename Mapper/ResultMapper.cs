@@ -11,7 +11,6 @@ public class ResultMapper : IResultMapper
         {
             throw new ArgumentNullException(nameof(serviceResult));
         }
-
         if (serviceResult.Success)
         {
             return new MappedResult(
@@ -19,18 +18,19 @@ public class ResultMapper : IResultMapper
                 body: ApiResult.Ok(serviceResult.Message)
                 );
         }
-
-        if (serviceResult.ErrorCode is null)
+        else
         {
-            throw new InvalidOperationException(nameof(serviceResult.ErrorCode));
+            if (serviceResult.ErrorCode is null)
+            {
+                throw new InvalidOperationException(nameof(serviceResult.ErrorCode));
+            }
+
+            return new MappedResult(
+                 statusCode: MapStatusCode(serviceResult.ErrorStatus),
+                 body: ApiResult.Failure(serviceResult.ErrorCode, serviceResult.Message)
+                );
+
         }
-
-        return new MappedResult(
-             statusCode: MapStatusCode(serviceResult.ErrorStatus),
-             body: ApiResult.Failure(serviceResult.ErrorCode, serviceResult.Message)
-            );
-
-
     }
 
     public MappedResult<T> Map<T>(ServiceResult<T> serviceResult)
@@ -50,13 +50,17 @@ public class ResultMapper : IResultMapper
                 body: ApiResult<T>.Ok(serviceResult.Data, serviceResult.Message)
                 );
         }
-        if (serviceResult.ErrorCode is null)
+        else
         {
-            throw new InvalidOperationException(nameof(serviceResult.ErrorCode));
+            if (serviceResult.ErrorCode is null)
+            {
+                throw new InvalidOperationException(nameof(serviceResult.ErrorCode));
+            }
+            return new MappedResult<T>(
+                statusCode: MapStatusCode(serviceResult.ErrorStatus),
+                body: ApiResult<T>.Failure(serviceResult.ErrorCode, serviceResult.Message));
+
         }
-        return new MappedResult<T>(
-            statusCode: MapStatusCode(serviceResult.ErrorStatus),
-            body: ApiResult<T>.Failure(serviceResult.ErrorCode, serviceResult.Message));
     }
 
     private static int MapStatusCode(ErrorStatus errorStatus)
