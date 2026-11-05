@@ -17,6 +17,10 @@ public class BookService : IBookService
     }
     public ServiceResult<Book> Add(AddBookDto newBook)
     {
+        if (newBook == null)
+        {
+            return ServiceResult<Book>.Failure(ErrorStatus.Validation, "null_entery");
+        }
         var bookExists = _bookRepository.BookExists(newBook.BookName, newBook.AuthorName);
         if (bookExists)
         {
@@ -63,6 +67,11 @@ public class BookService : IBookService
         {
             return ServiceResult.Ok("there is no book to be deleted");
         }
+
+        foreach (var book in allBooks)
+        {
+            book.IsDeleted = true;
+        }
         _bookRepository.Update(allBooks);
         _bookRepository.SaveChanges();
         return ServiceResult.Ok();
@@ -88,10 +97,14 @@ public class BookService : IBookService
         {
             return ServiceResult<ResponseBookDto>.Failure(ErrorStatus.Validation, "invalid_id", "Enter a valid number! ");
         }
-        var book = _bookRepository.GetNotDeletedById(id);
+        var book = _bookRepository.GetById(id);
         if (book == null)
         {
             return ServiceResult<ResponseBookDto>.Failure(ErrorStatus.NotFound, "book_not_exist", "No book was found! ");
+        }
+        if (book.IsDeleted)
+        {
+            return ServiceResult<ResponseBookDto>.Failure(ErrorStatus.Conflict, "user_deleted");
         }
         return ServiceResult<ResponseBookDto>.Ok(new ResponseBookDto
         {
@@ -125,8 +138,12 @@ public class BookService : IBookService
         {
             return ServiceResult<Book>.Failure(ErrorStatus.Validation, "invalid_book_id", "id is not valid, enter a valid number");
         }
+        if (updateBook == null)
+        {
+            return ServiceResult<Book>.Failure(ErrorStatus.Validation, "invalid_entery");
+        }
 
-        var book = _bookRepository.GetNotDeletedById(id);
+        var book = _bookRepository.GetById(id);
         if (book == null)
         {
             return ServiceResult<Book>.Failure(ErrorStatus.NotFound, "book_not_found", "this book does not exist");

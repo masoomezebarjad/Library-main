@@ -52,7 +52,7 @@ namespace Library.Repository.Implementations
         }
         public Book? GetById(int id)
         {
-            var book = _context.Books.FirstOrDefault(u=> u.Id == id && u.IsDeleted == true);
+            var book = _context.Books.FirstOrDefault(u=> u.Id == id );
             return book;
         }
         public Book? GetNotDeletedById(int id)
